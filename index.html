@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alur Memulai Minimarket Sederhana</title>
+<style>
+*{box-sizing:border-box} body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#fff8e6;color:#0f2a44}
+.wrap{max-width:480px;margin:0 auto;padding:20px 16px 32px}
+h1{font-size:28px;line-height:1.15;margin:8px 0 6px;color:#0b4fd6}
+.sub{color:#5a6b7d;margin:0 0 16px}
+.progress{height:10px;background:#e6eaf0;border-radius:99px;overflow:hidden}
+.progress i{display:block;height:100%;width:0;background:#0b4fd6;transition:width .2s linear}
+.timer{font-size:13px;color:#5a6b7d;margin:8px 0 16px;display:flex;justify-content:space-between}
+.controls{display:flex;gap:8px;margin:0 0 16px}
+button{flex:1;padding:12px;border-radius:12px;border:1px solid #0b4fd6;background:#0b4fd6;color:#fff;font-weight:700;cursor:pointer}
+button.ghost{background:#fff;color:#0b4fd6}
+.step{display:none;border:1px solid #e6eaf0;border-radius:18px;background:#fff;padding:18px;margin-bottom:12px;box-shadow:0 6px 20px rgba(0,0,0,.06)}
+.step.active{display:block;animation:pop .45s ease}
+@keyframes pop{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
+.num{width:44px;height:44px;border-radius:50%;background:#0b4fd6;color:#fff;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:800}
+.icon{font-size:42px;line-height:1}
+.step h2{margin:10px 0 6px;font-size:20px}
+.step p{margin:0;line-height:1.6;color:#33475e}
+.dots{display:flex;gap:8px;justify-content:center;margin:16px 0}
+.dots button{flex:0 0 12px;width:12px;height:12px;padding:0;border-radius:50%;background:#cbd5e1;border:0}
+.dots button.on{background:#0b4fd6;transform:scale(1.3)}
+.all{margin-top:18px}
+.all summary{cursor:pointer;font-weight:700;color:#0b4fd6}
+.all ol{line-height:1.7}
+footer{font-size:12px;color:#7a8a9a;text-align:center;margin-top:20px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Alur Memulai<br>Minimarket Sederhana</h1>
+<p class="sub">Animasi interaktif 10 detik — 5 langkah, 2 detik tiap langkah. Sesuai infografis Canva.</p>
+<div class="progress"><i id="bar"></i></div>
+<div class="timer"><span id="label">Langkah 1 dari 5</span><span id="clock">0:02 / 0:10</span></div>
+<div class="controls">
+<button id="playBtn">⏸ Jeda</button>
+<button class="ghost" id="replayBtn">↻ Ulangi</button>
+</div>
+
+<div id="steps">
+<div class="step active" data-i="0"><div class="num">1</div><div class="icon">🏠</div><h2>Pilih Lokasi</h2><p>Dekat pemukiman atau sekolah, jalan ramai, toko kecil 3x4m sudah cukup.</p></div>
+<div class="step" data-i="1"><div class="num">2</div><div class="icon">💰</div><h2>Siapkan Modal</h2><p>Perkiraan Rp20-50 juta untuk toko kecil, sebagian besar untuk stok awal.</p></div>
+<div class="step" data-i="2"><div class="num">3</div><div class="icon">🧺</div><h2>Stok Produk Wajib</h2><p>Sembako, mie instan, minuman dingin, camilan, sabun dan kebutuhan rumah tangga, perawatan diri.</p></div>
+<div class="step" data-i="3"><div class="num">4</div><div class="icon">🚚</div><h2>Cari Supplier</h2><p>Bandingkan 2-3 grosir atau distributor, pilih yang bisa antar dan harga jelas.</p></div>
+<div class="step" data-i="4"><div class="num">5</div><div class="icon">🏪</div><h2>Atur dan Buka Toko</h2><p>Rak rapi, kasir dan pencatatan stok dengan POS sederhana, lalu buka toko.</p></div>
+</div>
+
+<div class="dots" id="dots"></div>
+<details class="all"><summary>Lihat semua 5 langkah sekaligus</summary>
+<ol><li><b>Pilih Lokasi</b> — Dekat pemukiman/sekolah, jalan ramai.</li><li><b>Siapkan Modal</b> — Rp20-50 juta, mayoritas untuk stok awal.</li><li><b>Stok Produk Wajib</b> — Sembako, mie instan, minuman dingin, camilan, kebersihan &amp; perawatan diri.</li><li><b>Cari Supplier</b> — Bandingkan 2-3 grosir, pilih yang bisa antar.</li><li><b>Atur dan Buka Toko</b> — Rak rapi, POS sederhana, buka toko.</li></ol>
+</details>
+<footer>Gratis via GitHub Pages • Sumber: Infografis Canva “Alur Memulai Minimarket Sederhana”</footer>
+</div>
+<script>
+const steps=[...document.querySelectorAll('.step')];
+const dots=document.getElementById('dots');
+const bar=document.getElementById('bar');
+const label=document.getElementById('label');
+const clock=document.getElementById('clock');
+const playBtn=document.getElementById('playBtn');
+let idx=0, elapsed=0, playing=true, timer=null;
+steps.forEach((_,i)=>{const b=document.createElement('button');b.setAttribute('aria-label','Langkah '+(i+1));b.onclick=()=>{show(i);elapsed=i*2;};dots.appendChild(b);});
+function show(i){idx=i;steps.forEach((s,k)=>s.classList.toggle('active',k===i));[...dots.children].forEach((d,k)=>d.classList.toggle('on',k===i));label.textContent='Langkah '+(i+1)+' dari 5';}
+function tick(){elapsed+=0.2;if(elapsed>=10){elapsed=0;}const i=Math.min(4,Math.floor(elapsed/2));if(i!==idx)show(i);bar.style.width=(elapsed/10*100)+'%';clock.textContent='0:0'+Math.floor(elapsed%10)+' / 0:10';}
+function start(){stop();timer=setInterval(tick,200);}
+function stop(){if(timer)clearInterval(timer);}
+playBtn.onclick=()=>{playing=!playing;playBtn.textContent=playing?'⏸ Jeda':'▶ Putar';playing?start():stop();};
+document.getElementById('replayBtn').onclick=()=>{elapsed=0;show(0);bar.style.width='0%';if(!playing){playing=true;playBtn.textContent='⏸ Jeda';}start();};
+show(0);start();
+</script>
+</body>
+</html>
